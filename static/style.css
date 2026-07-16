@@ -1,0 +1,325 @@
+/* ===== Design tokens ===== */
+:root {
+  --paper: #E9EEF2;
+  --paper-line: #C7D3DC;
+  --ink: #1B2A4A;
+  --ink-soft: #4B5A78;
+  --card: #FDFBF6;
+  --card-tab: #1B2A4A;
+  --highlight: #FFD23F;
+  --highlight-soft: #FFEDA8;
+  --accent: #E4572E;
+  --shadow: rgba(27, 42, 74, 0.14);
+
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-mono: "IBM Plex Mono", Menlo, monospace;
+  --font-ui: "Inter", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  min-height: 100vh;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+
+/* ===== Left shelf / card catalog ===== */
+.shelf {
+  background: #DDE5EB;
+  border-right: 1px solid var(--paper-line);
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.shelf-header h1 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.6rem;
+  margin: 0;
+  color: var(--ink);
+}
+
+.tagline {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+}
+
+.btn-upload {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--card);
+  border: 1.5px dashed var(--ink-soft);
+  border-radius: 6px;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-upload:hover { background: #fff; border-color: var(--accent); }
+.btn-upload:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.plus {
+  display: inline-block;
+  font-weight: 700;
+  margin-right: 6px;
+  color: var(--accent);
+}
+
+.upload-status {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  margin: 8px 2px 0;
+  min-height: 1em;
+}
+
+.upload-status.error { color: var(--accent); }
+
+.card-index {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.index-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--paper-line);
+  border-left: none;
+  border-radius: 0 4px 4px 0;
+  padding: 12px 14px 12px 18px;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink);
+  box-shadow: 0 1px 2px var(--shadow);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.index-card:hover { transform: translateX(2px); box-shadow: 0 3px 6px var(--shadow); }
+.index-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.index-card.active {
+  border-color: var(--accent);
+  background: var(--highlight-soft);
+}
+
+.tab {
+  position: absolute;
+  left: -1px;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: var(--card-tab);
+  border-radius: 3px 0 0 3px;
+}
+
+.index-card.active .tab { background: var(--accent); }
+
+.card-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.empty-shelf {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  padding: 8px 2px;
+}
+
+/* ===== Right notebook page ===== */
+.notebook {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 40px;
+  min-width: 0;
+}
+
+.notebook-header {
+  margin-bottom: 16px;
+}
+
+.active-doc-label {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+}
+
+.page {
+  position: relative;
+  flex: 1;
+  background: var(--card);
+  border-radius: 8px;
+  box-shadow: 0 2px 10px var(--shadow);
+  padding: 28px 32px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.ruled-lines {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 37px,
+    var(--paper-line) 38px
+  );
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.entries {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hint-entry {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.entry-q, .entry-a {
+  animation: settle 0.25s ease;
+}
+
+@keyframes settle {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.entry-q {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.entry-q .mark {
+  color: var(--accent);
+  margin-right: 8px;
+}
+
+.entry-a {
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: linear-gradient(to bottom, transparent 60%, var(--highlight) 60%);
+  background-size: 100% 100%;
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 1px 2px;
+}
+
+.entry-a-wrap { max-width: 68ch; }
+
+.entry-a.loading {
+  background: none;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-style: italic;
+}
+
+/* ===== Ask row ===== */
+.ask-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  background: var(--card);
+  border-radius: 8px;
+  box-shadow: 0 2px 10px var(--shadow);
+  padding: 10px 14px;
+}
+
+.prompt-mark {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.95rem;
+}
+
+#questionInput {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--ink);
+  padding: 8px 4px;
+}
+
+#questionInput:focus { outline: none; }
+#questionInput:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+#questionInput::placeholder { color: var(--ink-soft); opacity: 0.7; }
+#questionInput:disabled { color: var(--ink-soft); }
+
+#askBtn {
+  background: var(--ink);
+  color: var(--card);
+  border: none;
+  border-radius: 6px;
+  padding: 9px 18px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+#askBtn:hover:not(:disabled) { background: var(--accent); }
+#askBtn:disabled { background: var(--paper-line); color: var(--ink-soft); cursor: not-allowed; }
+#askBtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ===== Responsive ===== */
+@media (max-width: 760px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .shelf {
+    border-right: none;
+    border-bottom: 1px solid var(--paper-line);
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 16px;
+  }
+  .shelf-header { flex: 1 1 100%; }
+  .card-index { flex-direction: row; flex-wrap: wrap; }
+  .notebook { padding: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entry-q, .entry-a { animation: none; }
+  .index-card, .btn-upload, #askBtn { transition: none; }
+}

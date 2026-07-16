@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AskMyNotes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="shelf">
+    <div class="shelf-header">
+      <h1>AskMyNotes</h1>
+      <p class="tagline">a card catalog for your PDFs</p>
+    </div>
+
+    <div class="upload-slot" id="uploadSlot">
+      <input type="file" id="fileInput" accept=".pdf" hidden>
+      <button class="btn-upload" id="uploadBtn">
+        <span class="plus">+</span> Add a document
+      </button>
+      <p class="upload-status" id="uploadStatus"></p>
+    </div>
+
+    <div class="card-index" id="cardIndex">
+      {% for doc in documents %}
+      <button class="index-card" data-id="{{ doc.id }}">
+        <span class="tab"></span>
+        <span class="card-name">{{ doc.name }}</span>
+      </button>
+      {% endfor %}
+    </div>
+
+    <div class="empty-shelf" id="emptyShelf" {% if documents %}style="display:none;"{% endif %}>
+      No documents yet. Upload a PDF to start asking it questions.
+    </div>
+  </aside>
+
+  <main class="notebook">
+    <div class="notebook-header">
+      <span class="active-doc-label" id="activeDocLabel">Select a document from the shelf</span>
+    </div>
+
+    <div class="page" id="page">
+      <div class="ruled-lines" aria-hidden="true"></div>
+      <div class="entries" id="entries">
+        <div class="hint-entry">
+          Upload a PDF on the left, click it to open it, then ask anything about what's inside.
+        </div>
+      </div>
+    </div>
+
+    <form class="ask-row" id="askForm">
+      <span class="prompt-mark">Q.</span>
+      <input type="text" id="questionInput" placeholder="Ask something about this document…" autocomplete="off" disabled>
+      <button type="submit" id="askBtn" disabled>Ask</button>
+    </form>
+  </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
